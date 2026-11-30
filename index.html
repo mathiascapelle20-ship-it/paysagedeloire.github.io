@@ -28,10 +28,25 @@
     .nav { width: min(1180px, calc(100% - 48px)); min-height: 92px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-bottom: 1px solid rgb(255 255 255 / 27%); }
     .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
     .brand-mark { width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; display: grid; place-items: center; font-family: Georgia, serif; font-size: 19px; }
-    .nav-links { display: flex; align-items: center; gap: 34px; font-size: 13px; font-weight: 500; }
-    .nav-links a { opacity: .9; transition: opacity .2s; }
-    .nav-links a:hover { opacity: 1; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 500; }
+    .nav-links > a { opacity: .9; transition: opacity .2s; }
+    .nav-links > a:hover { opacity: 1; }
     .nav-cta { padding: 12px 18px; border: 1px solid rgb(255 255 255 / 72%); border-radius: 3px; }
+    .tool-dropdown { position: relative; }
+    .tool-dropdown summary { display: flex; align-items: center; gap: 7px; cursor: pointer; list-style: none; opacity: .9; }
+    .tool-dropdown summary::-webkit-details-marker { display: none; }
+    .tool-dropdown summary::after { content: '⌄'; font-size: 15px; transition: transform .2s; }
+    .tool-dropdown[open] summary::after { transform: rotate(180deg); }
+    .tool-dropdown summary:hover, .tool-dropdown summary:focus-visible { opacity: 1; }
+    .tool-menu { position: absolute; top: calc(100% + 17px); right: -24px; width: 340px; padding: 19px; border: 1px solid rgb(38 59 43 / 12%); border-radius: 5px; background: var(--cream); color: var(--ink); box-shadow: 0 16px 40px rgb(0 0 0 / 20%); }
+    .tool-menu::before { content: ''; position: absolute; top: -6px; right: 36px; width: 11px; height: 11px; transform: rotate(45deg); border-top: 1px solid rgb(38 59 43 / 12%); border-left: 1px solid rgb(38 59 43 / 12%); background: var(--cream); }
+    .tool-menu-title { margin: 0 0 12px; color: var(--moss); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .tool-list { display: grid; gap: 2px; }
+    .tool-item { padding: 9px 8px; border-radius: 3px; }
+    .tool-item:hover, .tool-item:focus-visible { background: #eae8df; }
+    .tool-item strong { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: 15px; font-weight: 600; }
+    .tool-item span { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .tool-menu-note { margin: 11px 8px 0; padding-top: 12px; border-top: 1px solid #deded3; color: var(--muted); font-size: 10px; line-height: 1.6; }
     .hero { min-height: 690px; min-height: min(780px, 100svh); position: relative; display: grid; align-items: center; color: white; background: #394b37 url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2400&q=85') center 53% / cover no-repeat; }
     .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 34 24 / 75%) 0%, rgb(25 39 27 / 55%) 48%, rgb(24 39 27 / 20%) 100%), linear-gradient(0deg, rgb(20 33 23 / 25%), transparent 50%); }
     .hero-content { position: relative; width: min(1180px, calc(100% - 48px)); margin: 48px auto 0; }
@@ -64,11 +79,15 @@
     .closing .button:hover { background: rgb(255 255 255 / 10%); }
     footer { padding: 24px; background: #1d2e22; color: rgb(255 255 255 / 65%); text-align: center; font-size: 11px; letter-spacing: .04em; }
     @media (max-width: 720px) {
-      .nav { width: calc(100% - 36px); min-height: 76px; }
-      .brand { font-size: 18px; }
-      .nav-links { gap: 16px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .nav-cta { padding: 10px 12px; font-size: 12px; }
+      .nav { width: calc(100% - 36px); min-height: 76px; gap: 12px; }
+      .brand { font-size: 18px; gap: 8px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .nav-links { gap: 12px; }
+      .nav-links > a:not(.nav-cta) { display: none; }
+      .tool-dropdown summary { font-size: 11px; }
+      .nav-cta { padding: 10px 11px; font-size: 11px; white-space: nowrap; }
+      .tool-menu { position: fixed; top: 70px; right: 18px; width: min(340px, calc(100vw - 36px)); }
+      .tool-menu::before { right: 127px; }
       .hero { min-height: 720px; background-position: 58% center; }
       .hero-content { width: calc(100% - 40px); margin-top: 62px; }
       h1 { font-size: clamp(48px, 13vw, 70px); }
@@ -80,6 +99,11 @@
       .feature { min-height: auto; padding: 24px; }
       .feature-number { margin-bottom: 15px; }
     }
+    @media (max-width: 390px) {
+      .nav-links { gap: 8px; }
+      .tool-dropdown summary { font-size: 10px; }
+      .nav-cta { padding: 9px 8px; font-size: 10px; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
@@ -90,6 +114,20 @@
       <div class="nav-links">
         <a href="#esprit">L’esprit du jardin</a>
         <a href="#conseils">Nos conseils</a>
+        <details class="tool-dropdown">
+          <summary>Matériel conseillé</summary>
+          <div class="tool-menu">
+            <p class="tool-menu-title">Les essentiels du jardinier</p>
+            <div class="tool-list">
+              <a class="tool-item" href="#materiel-taille"><strong>Sécateur et cisaille</strong><span>Pour les rosiers, vivaces et petites tailles de haies.</span></a>
+              <a class="tool-item" href="#materiel-sol"><strong>Fourche-bêche et transplantoir</strong><span>Pour ameublir la terre et planter sans abîmer les racines.</span></a>
+              <a class="tool-item" href="#materiel-entretien"><strong>Râteau à feuilles et brouette</strong><span>Pour garder les allées nettes et transporter compost ou déchets verts.</span></a>
+              <a class="tool-item" href="#materiel-arrosage"><strong>Arrosoir à pomme et tuyau</strong><span>Pour arroser en douceur les massifs et les jeunes plantations.</span></a>
+              <a class="tool-item" href="#materiel-securite"><strong>Gants et genouillères</strong><span>Pour jardiner confortablement et protéger mains et genoux.</span></a>
+            </div>
+            <p class="tool-menu-note">Privilégiez des outils solides, réparables et adaptés à la taille de votre jardin.</p>
+          </div>
+        </details>
         <a class="nav-cta" href="#inspiration">Trouver l’inspiration</a>
       </div>
     </nav>
@@ -116,22 +154,24 @@
 
     <section class="features" id="conseils" aria-label="Nos conseils pour votre jardin">
       <div class="feature-grid">
-        <article class="feature">
+        <article class="feature" id="materiel-taille">
           <p class="feature-number">01 — Composer</p>
           <h3>Des massifs généreux</h3>
           <p>Associez vivaces, graminées et arbustes pour créer des scènes fleuries riches en textures et en couleurs.</p>
         </article>
-        <article class="feature">
+        <article class="feature" id="materiel-sol">
           <p class="feature-number">02 — Cheminer</p>
           <h3>Des allées qui serpentent</h3>
           <p>Tracez des chemins souples qui dévoilent le jardin pas à pas et invitent à prendre le temps.</p>
         </article>
-        <article class="feature">
+        <article class="feature" id="materiel-entretien">
           <p class="feature-number">03 — Faire vivre</p>
           <h3>Une beauté de saison</h3>
           <p>Choisissez des plantes adaptées à votre climat pour accueillir la biodiversité et profiter du jardin toute l’année.</p>
         </article>
       </div>
+      <span id="materiel-arrosage"></span>
+      <span id="materiel-securite"></span>
     </section>
 
     <section class="closing" id="inspiration">
