@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b2b">
+  <meta name="description" content="Trouvez une idée de jardin à l’anglaise adaptée à votre espace et à votre budget.">
+  <title>Quel jardin pour vous ? — Paysage de Loire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --forest: #263b2b; --moss: #738264; --cream: #f7f5ef; --ink: #263229; --muted: #6b756b; --serif: 'Playfair Display', Georgia, serif; --sans: 'DM Sans', Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    .topbar { background: var(--forest); color: white; }
+    .nav { width: min(1180px, calc(100% - 48px)); min-height: 82px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; display: grid; place-items: center; font-size: 19px; }
+    .back-link { padding: 11px 15px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 3px; font-size: 12px; }
+    .page-hero { padding: 76px 24px 62px; background: #eae9df; text-align: center; }
+    .eyebrow { margin: 0 0 16px; color: var(--moss); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+    h1 { margin-bottom: 16px; font-size: clamp(38px, 6vw, 62px); letter-spacing: -.03em; line-height: 1.1; }
+    .hero-copy { max-width: 650px; margin: auto; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .finder { width: min(1000px, calc(100% - 40px)); margin: -1px auto 0; padding: 26px; display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 18px; background: white; border: 1px solid #e8e5db; box-shadow: 0 12px 35px rgb(38 59 43 / 7%); }
+    .finder label { display: block; margin-bottom: 8px; color: var(--ink); font-size: 12px; font-weight: 700; }
+    .finder select { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid #d6d8ce; border-radius: 3px; background: white; color: var(--ink); font: inherit; font-size: 13px; }
+    .reset { min-height: 46px; padding: 0 16px; border: 1px solid var(--moss); border-radius: 3px; background: white; color: var(--forest); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .reset:hover { background: #f1f1e9; }
+    .results { width: min(1180px, calc(100% - 48px)); margin: 54px auto 88px; }
+    .results-heading { margin-bottom: 24px; display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .results-heading h2 { margin: 0; font-size: clamp(28px, 4vw, 38px); }
+    #result-count { margin: 0; color: var(--muted); font-size: 12px; }
+    .garden-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .garden-card { overflow: hidden; border: 1px solid #e8e5db; background: white; }
+    .garden-card[hidden] { display: none; }
+    .card-top { min-height: 132px; padding: 22px 24px; display: flex; align-items: end; color: white; background: linear-gradient(110deg, rgb(29 47 34 / 88%), rgb(69 89 65 / 55%)), var(--card-image) center / cover; }
+    .card-top p { margin: 0; color: #e7e5cd; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .card-body { padding: 24px; }
+    .card-body h3 { margin-bottom: 9px; font-size: 25px; }
+    .card-description { min-height: 54px; margin-bottom: 19px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 16px; border-top: 1px solid #e8e5db; }
+    .spec-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .spec-value { font-size: 13px; font-weight: 700; }
+    .plant-note { margin: 16px 0 0; padding: 12px 14px; background: #f3f2eb; color: #586454; font-size: 11px; line-height: 1.65; }
+    .empty { display: none; padding: 34px; background: white; color: var(--muted); text-align: center; line-height: 1.7; }
+    .empty.visible { display: block; }
+    .budget-note { margin-top: 24px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    footer { padding: 24px; background: #1d2e22; color: rgb(255 255 255 / 65%); text-align: center; font-size: 11px; }
+    @media (max-width: 680px) {
+      .nav { width: calc(100% - 36px); min-height: 72px; }
+      .brand { gap: 8px; font-size: 17px; }
+      .brand-mark { width: 30px; height: 30px; }
+      .back-link { padding: 9px 10px; font-size: 11px; }
+      .page-hero { padding: 60px 20px 52px; }
+      .finder { width: calc(100% - 32px); padding: 19px; grid-template-columns: 1fr; gap: 14px; }
+      .reset { width: 100%; }
+      .results { width: calc(100% - 32px); margin: 42px auto 64px; }
+      .results-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .garden-grid { grid-template-columns: 1fr; gap: 15px; }
+      .card-description { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">❧</span><span>Paysage de Loire</span></a>
+      <a class="back-link" href="index.html">← Retour à l’accueil</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">Conseils pour votre jardin</p>
+      <h1>Un jardin anglais à votre mesure.</h1>
+      <p class="hero-copy">Petit balcon fleuri ou grand jardin romantique : découvrez des idées adaptées à la surface dont vous disposez et au budget que vous souhaitez consacrer à votre projet.</p>
+    </section>
+
+    <form class="finder" id="garden-finder">
+      <div>
+        <label for="space-filter">Quelle surface avez-vous ?</label>
+        <select id="space-filter" name="space">
+          <option value="all">Toutes les surfaces</option>
+          <option value="small">Moins de 20 m²</option>
+          <option value="medium">De 20 à 80 m²</option>
+          <option value="large">Plus de 80 m²</option>
+        </select>
+      </div>
+      <div>
+        <label for="budget-filter">Quel budget prévoyez-vous ?</label>
+        <select id="budget-filter" name="budget">
+          <option value="all">Tous les budgets</option>
+          <option value="500">Jusqu’à 500 €</option>
+          <option value="1500">Jusqu’à 1 500 €</option>
+          <option value="4000">Jusqu’à 4 000 €</option>
+          <option value="4001">Plus de 4 000 €</option>
+        </select>
+      </div>
+      <button class="reset" type="reset">Effacer les filtres</button>
+    </form>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">Nos idées de jardins</h2>
+        <p id="result-count" aria-live="polite">4 idées de jardins</p>
+      </div>
+      <div class="garden-grid" id="garden-grid">
+        <article class="garden-card" data-space="small" data-budget="500" style="--card-image: linear-gradient(135deg, #66785a, #9b9270)">
+          <div class="card-top"><p>Balcon &amp; mini-jardin · moins de 20 m²</p></div>
+          <div class="card-body">
+            <h3>Le coin fleuri romantique</h3>
+            <p class="card-description">Des pots de roses compactes, de lavande et de vivaces, complétés par un petit treillage pour les plantes grimpantes. Une ambiance anglaise même sans pelouse.</p>
+            <div class="specs"><div><span class="spec-label">Surface idéale</span><span class="spec-value">5 à 20 m²</span></div><div><span class="spec-label">Budget indicatif</span><span class="spec-value">150 à 500 €</span></div></div>
+            <p class="plant-note"><strong>Astuce :</strong> variez la hauteur des pots et choisissez quelques contenants généreux pour mieux retenir l’humidité.</p>
+          </div>
+        </article>
+
+        <article class="garden-card" data-space="small" data-budget="1500" style="--card-image: linear-gradient(135deg, #697d57, #81765d)">
+          <div class="card-top"><p>Petit jardin · 20 à 40 m²</p></div>
+          <div class="card-body">
+            <h3>Le jardin de poche</h3>
+            <p class="card-description">Une allée en pas japonais, un massif généreux en fond de parcelle et un arbuste vedette donnent une impression de profondeur sans encombrer l’espace.</p>
+            <div class="specs"><div><span class="spec-label">Surface idéale</span><span class="spec-value">20 à 40 m²</span></div><div><span class="spec-label">Budget indicatif</span><span class="spec-value">500 à 1 500 €</span></div></div>
+            <p class="plant-note"><strong>À planter :</strong> géraniums vivaces, anémones du Japon et clématite sur un support vertical.</p>
+          </div>
+        </article>
+
+        <article class="garden-card" data-space="medium" data-budget="4000" style="--card-image: linear-gradient(135deg, #51684b, #9b8a69)">
+          <div class="card-top"><p>Jardin familial · 40 à 100 m²</p></div>
+          <div class="card-body">
+            <h3>Le jardin de cottage</h3>
+            <p class="card-description">Des bordures mixtes de vivaces et de rosiers entourent une petite pelouse. Une courbe dans le chemin et un coin pour s’asseoir créent un décor accueillant.</p>
+            <div class="specs"><div><span class="spec-label">Surface idéale</span><span class="spec-value">40 à 100 m²</span></div><div><span class="spec-label">Budget indicatif</span><span class="spec-value">1 500 à 4 000 €</span></div></div>
+            <p class="plant-note"><strong>À prévoir :</strong> plantez par groupes de trois ou cinq et étalez les achats sur deux saisons pour maîtriser le budget.</p>
+          </div>
+        </article>
+
+        <article class="garden-card" data-space="large" data-budget="4001" style="--card-image: linear-gradient(135deg, #405c43, #a49b75)">
+          <div class="card-top"><p>Grand jardin · plus de 100 m²</p></div>
+          <div class="card-body">
+            <h3>Le parc naturel romantique</h3>
+            <p class="card-description">Composez plusieurs scènes : une grande bordure fleurie, une prairie légère, des arbres d’ombrage et un chemin sinueux qui révèle le jardin au fil de la promenade.</p>
+            <div class="specs"><div><span class="spec-label">Surface idéale</span><span class="spec-value">Plus de 100 m²</span></div><div><span class="spec-label">Budget indicatif</span><span class="spec-value">À partir de 4 000 €</span></div></div>
+            <p class="plant-note"><strong>Pour commencer :</strong> structurez d’abord les allées et les arbres, puis enrichissez les massifs progressivement.</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="empty-message">Aucune idée ne correspond à ces deux critères. Essayez d’élargir votre budget ou la surface sélectionnée.</p>
+      <p class="budget-note">Budgets donnés à titre indicatif pour les plantes et matériaux, en réalisation personnelle ; ils varient selon les choix de végétaux, le sol et la région. La main-d’œuvre professionnelle, le mobilier et les gros travaux ne sont pas inclus.</p>
+    </section>
+  </main>
+  <footer>© 2026 Paysage de Loire · Des idées pour des jardins vivants</footer>
+  <script>
+    const form = document.getElementById('garden-finder');
+    const spaceFilter = document.getElementById('space-filter');
+    const budgetFilter = document.getElementById('budget-filter');
+    const cards = [...document.querySelectorAll('.garden-card')];
+    const resultCount = document.getElementById('result-count');
+    const emptyMessage = document.getElementById('empty-message');
+
+    function filterGardens() {
+      const space = spaceFilter.value;
+      const budget = budgetFilter.value;
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesSpace = space === 'all' || card.dataset.space === space;
+        const matchesBudget = budget === 'all' || Number(card.dataset.budget) <= Number(budget);
+        card.hidden = !(matchesSpace && matchesBudget);
+        if (!card.hidden) visible += 1;
+      });
+      resultCount.textContent = `${visible} idée${visible > 1 ? 's' : ''} de jardin`;
+      emptyMessage.classList.toggle('visible', visible === 0);
+    }
+
+    spaceFilter.addEventListener('change', filterGardens);
+    budgetFilter.addEventListener('change', filterGardens);
+    form.addEventListener('reset', () => requestAnimationFrame(filterGardens));
+  </script>
+</body>
+</html>
