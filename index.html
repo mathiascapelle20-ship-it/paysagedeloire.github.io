@@ -10,46 +10,38 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: light;
-      --forest: #263b2b;
-      --moss: #738264;
-      --cream: #f7f5ef;
-      --ink: #263229;
-      --muted: #6b756b;
-      --serif: 'Playfair Display', Georgia, serif;
-      --sans: 'DM Sans', Arial, sans-serif;
-    }
+    :root { color-scheme: light; --forest: #263b2b; --moss: #738264; --cream: #f7f5ef; --ink: #263229; --muted: #6b756b; --serif: 'Playfair Display', Georgia, serif; --sans: 'DM Sans', Arial, sans-serif; }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
     body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
     a { color: inherit; text-decoration: none; }
-    .topbar { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; color: white; }
+    .topbar { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; color: white; }
     .nav { width: min(1180px, calc(100% - 48px)); min-height: 92px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; border-bottom: 1px solid rgb(255 255 255 / 27%); }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
-    .brand-mark { width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; display: grid; place-items: center; font-family: Georgia, serif; font-size: 19px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 13px; font-weight: 500; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 21px; font-weight: 600; white-space: nowrap; }
+    .brand-mark { width: 34px; height: 34px; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; display: grid; place-items: center; font-size: 19px; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: 13px; font-weight: 500; }
     .nav-links > a { opacity: .9; transition: opacity .2s; }
     .nav-links > a:hover { opacity: 1; }
-    .nav-cta { padding: 12px 18px; border: 1px solid rgb(255 255 255 / 72%); border-radius: 3px; }
-    .tool-dropdown { position: relative; }
-    .tool-dropdown summary { display: flex; align-items: center; gap: 7px; cursor: pointer; list-style: none; opacity: .9; }
-    .tool-dropdown summary::-webkit-details-marker { display: none; }
-    .tool-dropdown summary::after { content: '⌄'; font-size: 15px; transition: transform .2s; }
-    .tool-dropdown[open] summary::after { transform: rotate(180deg); }
-    .tool-dropdown summary:hover, .tool-dropdown summary:focus-visible { opacity: 1; }
-    .tool-menu { position: absolute; top: calc(100% + 17px); right: -24px; width: 340px; padding: 19px; border: 1px solid rgb(38 59 43 / 12%); border-radius: 5px; background: var(--cream); color: var(--ink); box-shadow: 0 16px 40px rgb(0 0 0 / 20%); }
-    .tool-menu::before { content: ''; position: absolute; top: -6px; right: 36px; width: 11px; height: 11px; transform: rotate(45deg); border-top: 1px solid rgb(38 59 43 / 12%); border-left: 1px solid rgb(38 59 43 / 12%); background: var(--cream); }
-    .tool-menu-title { margin: 0 0 12px; color: var(--moss); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .tool-list { display: grid; gap: 2px; }
-    .tool-item { padding: 9px 8px; border-radius: 3px; }
-    .tool-item:hover, .tool-item:focus-visible { background: #eae8df; }
-    .tool-item strong { display: block; margin-bottom: 3px; font-family: var(--serif); font-size: 15px; font-weight: 600; }
-    .tool-item span { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; }
-    .tool-menu-note { margin: 11px 8px 0; padding-top: 12px; border-top: 1px solid #deded3; color: var(--muted); font-size: 10px; line-height: 1.6; }
-    .hero { min-height: 690px; min-height: min(780px, 100svh); position: relative; display: grid; align-items: center; color: white; background: #394b37 url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2400&q=85') center 53% / cover no-repeat; }
+    .nav-cta { padding: 12px 18px; border: 1px solid rgb(255 255 255 / 72%); border-radius: 3px; white-space: nowrap; }
+    .dropdown { position: relative; }
+    .dropdown summary { display: flex; align-items: center; gap: 7px; cursor: pointer; list-style: none; opacity: .95; }
+    .dropdown summary::-webkit-details-marker { display: none; }
+    .dropdown summary::after { content: '⌄'; font-size: 15px; transition: transform .2s; }
+    .dropdown[open] summary::after { transform: rotate(180deg); }
+    .dropdown summary:hover, .dropdown summary:focus-visible { opacity: 1; }
+    .garden-menu { position: absolute; top: calc(100% + 17px); left: 50%; transform: translateX(-50%); width: min(680px, calc(100vw - 40px)); padding: 20px; border: 1px solid rgb(38 59 43 / 12%); border-radius: 5px; background: var(--cream); color: var(--ink); box-shadow: 0 16px 40px rgb(0 0 0 / 22%); }
+    .garden-menu::before { content: ''; position: absolute; top: -6px; left: calc(50% - 6px); width: 11px; height: 11px; transform: rotate(45deg); border-top: 1px solid rgb(38 59 43 / 12%); border-left: 1px solid rgb(38 59 43 / 12%); background: var(--cream); }
+    .menu-heading { margin: 0 0 14px; color: var(--moss); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .garden-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .garden-option { overflow: hidden; display: grid; grid-template-columns: 102px 1fr; min-height: 86px; border: 1px solid #e8e5db; border-radius: 3px; background: white; transition: transform .2s, box-shadow .2s; }
+    .garden-option:hover, .garden-option:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(38 59 43 / 12%); }
+    .garden-option img { width: 102px; height: 100%; min-height: 86px; object-fit: cover; }
+    .option-copy { align-self: center; padding: 10px 12px; }
+    .option-copy strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 15px; font-weight: 600; }
+    .option-copy span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .hero { min-height: min(780px, 100svh); position: relative; display: grid; align-items: center; color: white; background: #394b37 url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=2400&q=85') center 53% / cover no-repeat; }
     .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 34 24 / 75%) 0%, rgb(25 39 27 / 55%) 48%, rgb(24 39 27 / 20%) 100%), linear-gradient(0deg, rgb(20 33 23 / 25%), transparent 50%); }
-    .hero-content { position: relative; width: min(1180px, calc(100% - 48px)); margin: 48px auto 0; }
+    .hero-content { position: relative; width: min(1180px, calc(100% - 48px)); margin: 100px auto 0; }
     .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #e0dfc9; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
     .eyebrow::before { content: ''; width: 34px; height: 1px; background: #d7d4b8; }
     h1, h2, h3, p { margin-top: 0; }
@@ -60,12 +52,25 @@
     .button:hover { transform: translateY(-2px); background: #f0edda; }
     .button span { font-size: 18px; }
     .hero-note { position: absolute; right: max(24px, calc((100% - 1180px) / 2)); bottom: 34px; color: rgb(255 255 255 / 80%); font-size: 11px; letter-spacing: .13em; text-transform: uppercase; writing-mode: vertical-rl; }
-    .intro { padding: 94px 24px 100px; text-align: center; }
+    .intro { padding: 94px 24px 72px; text-align: center; }
     .section-inner { width: min(1040px, 100%); margin: auto; }
     .intro .eyebrow { justify-content: center; color: var(--moss); }
     .intro .eyebrow::before { background: var(--moss); }
     h2 { margin-bottom: 20px; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -.025em; line-height: 1.18; }
     .intro-copy { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.85; }
+    .styles { padding: 20px 24px 100px; }
+    .styles-heading { width: min(1180px, 100%); margin: 0 auto 28px; }
+    .styles-heading .eyebrow { color: var(--moss); }
+    .styles-heading .eyebrow::before { background: var(--moss); }
+    .styles-heading h2 { margin-bottom: 0; }
+    .style-grid { width: min(1180px, 100%); margin: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .style-card { overflow: hidden; display: grid; grid-template-columns: minmax(180px, .85fr) 1fr; min-height: 235px; background: white; border: 1px solid #e8e5db; scroll-margin-top: 24px; }
+    .style-card img { width: 100%; height: 100%; min-height: 235px; object-fit: cover; }
+    .style-copy { align-self: center; padding: 24px; }
+    .style-copy .eyebrow { margin-bottom: 12px; color: var(--moss); font-size: 9px; }
+    .style-copy .eyebrow::before { width: 22px; background: var(--moss); }
+    .style-copy h3 { margin-bottom: 9px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .style-copy p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
     .features { padding: 0 24px 105px; }
     .feature-grid { width: min(1180px, 100%); margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     .feature { min-height: 225px; padding: 30px 28px; border-top: 2px solid #87917a; background: #eeece4; }
@@ -78,31 +83,47 @@
     .closing .button { background: transparent; border-color: rgb(255 255 255 / 55%); color: white; }
     .closing .button:hover { background: rgb(255 255 255 / 10%); }
     footer { padding: 24px; background: #1d2e22; color: rgb(255 255 255 / 65%); text-align: center; font-size: 11px; letter-spacing: .04em; }
-    @media (max-width: 720px) {
-      .nav { width: calc(100% - 36px); min-height: 76px; gap: 12px; }
+    @media (max-width: 850px) {
+      .nav { width: calc(100% - 36px); gap: 14px; }
+      .nav-links { gap: 14px; }
+      .nav-links > a:not(.nav-cta) { display: none; }
       .brand { font-size: 18px; gap: 8px; }
       .brand-mark { width: 30px; height: 30px; }
-      .nav-links { gap: 12px; }
-      .nav-links > a:not(.nav-cta) { display: none; }
-      .tool-dropdown summary { font-size: 11px; }
-      .nav-cta { padding: 10px 11px; font-size: 11px; white-space: nowrap; }
-      .tool-menu { position: fixed; top: 70px; right: 18px; width: min(340px, calc(100vw - 36px)); }
-      .tool-menu::before { right: 127px; }
+      .nav-cta { padding: 10px 11px; font-size: 11px; }
+      .garden-menu { position: fixed; top: 76px; left: auto; right: 18px; transform: none; width: min(620px, calc(100vw - 36px)); }
+      .garden-menu::before { left: auto; right: 120px; }
       .hero { min-height: 720px; background-position: 58% center; }
-      .hero-content { width: calc(100% - 40px); margin-top: 62px; }
+      .hero-content { width: calc(100% - 40px); margin-top: 100px; }
+      .hero-note { display: none; }
+      .style-card { grid-template-columns: 1fr; }
+      .style-card img { height: 190px; min-height: 190px; }
+    }
+    @media (max-width: 560px) {
+      .nav { min-height: 76px; }
+      .nav-links { gap: 10px; }
+      .dropdown summary { font-size: 11px; }
+      .nav-cta { padding: 9px 8px; font-size: 10px; }
+      .garden-menu { top: 68px; right: 12px; width: calc(100vw - 24px); max-height: calc(100svh - 82px); overflow-y: auto; padding: 15px; }
+      .garden-options { grid-template-columns: 1fr; gap: 8px; }
+      .garden-option { grid-template-columns: 86px 1fr; min-height: 74px; }
+      .garden-option img { width: 86px; min-height: 74px; }
+      .option-copy { padding: 8px 10px; }
+      .option-copy strong { font-size: 14px; }
+      .option-copy span { font-size: 10px; }
+      .hero-content { margin-top: 76px; }
       h1 { font-size: clamp(48px, 13vw, 70px); }
       .hero-copy { font-size: 14px; }
-      .hero-note { display: none; }
-      .intro { padding: 70px 22px; }
+      .intro { padding: 70px 22px 50px; }
+      .styles { padding: 16px 20px 70px; }
+      .style-grid { grid-template-columns: 1fr; gap: 14px; }
+      .style-card { grid-template-columns: minmax(120px, .8fr) 1fr; min-height: 185px; }
+      .style-card img { height: 100%; min-height: 185px; }
+      .style-copy { padding: 16px; }
+      .style-copy h3 { font-size: 20px; }
       .features { padding: 0 20px 70px; }
       .feature-grid { grid-template-columns: 1fr; gap: 14px; }
       .feature { min-height: auto; padding: 24px; }
       .feature-number { margin-bottom: 15px; }
-    }
-    @media (max-width: 390px) {
-      .nav-links { gap: 8px; }
-      .tool-dropdown summary { font-size: 10px; }
-      .nav-cta { padding: 9px 8px; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
@@ -112,27 +133,35 @@
     <nav class="nav" aria-label="Navigation principale">
       <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">❧</span><span>Paysage de Loire</span></a>
       <div class="nav-links">
-        <a href="#esprit">L’esprit du jardin</a>
-        <a href="#conseils">Nos conseils</a>
-        <details class="tool-dropdown">
-          <summary>Matériel conseillé</summary>
-          <div class="tool-menu">
-            <p class="tool-menu-title">Les essentiels du jardinier</p>
-            <div class="tool-list">
-              <a class="tool-item" href="#materiel-taille"><strong>Sécateur et cisaille</strong><span>Pour les rosiers, vivaces et petites tailles de haies.</span></a>
-              <a class="tool-item" href="#materiel-sol"><strong>Fourche-bêche et transplantoir</strong><span>Pour ameublir la terre et planter sans abîmer les racines.</span></a>
-              <a class="tool-item" href="#materiel-entretien"><strong>Râteau à feuilles et brouette</strong><span>Pour garder les allées nettes et transporter compost ou déchets verts.</span></a>
-              <a class="tool-item" href="#materiel-arrosage"><strong>Arrosoir à pomme et tuyau</strong><span>Pour arroser en douceur les massifs et les jeunes plantations.</span></a>
-              <a class="tool-item" href="#materiel-securite"><strong>Gants et genouillères</strong><span>Pour jardiner confortablement et protéger mains et genoux.</span></a>
+        <details class="dropdown">
+          <summary>L’esprit du jardin</summary>
+          <div class="garden-menu">
+            <p class="menu-heading">Choisissez votre ambiance</p>
+            <div class="garden-options">
+              <a class="garden-option" href="#jardin-cottage"><img src="https://images.unsplash.com/photo-1558980394-0c9d5a5a6f2e?auto=format&fit=crop&w=300&h=220&q=80" alt="Massif fleuri de style cottage" loading="lazy"><span class="option-copy"><strong>Jardin cottage</strong><span>Romantique, fleuri et foisonnant</span></span></a>
+              <a class="garden-option" href="#jardin-naturel"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=300&h=220&q=80" alt="Jardin naturel baigné de lumière" loading="lazy"><span class="option-copy"><strong>Jardin naturel</strong><span>Sauvage, vivant et accueillant</span></span></a>
+              <a class="garden-option" href="#jardin-mediterraneen"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=300&h=220&q=80" alt="Végétation ensoleillée d’inspiration méditerranéenne" loading="lazy"><span class="option-copy"><strong>Jardin méditerranéen</strong><span>Parfumé, lumineux et économe en eau</span></span></a>
+              <a class="garden-option" href="#jardin-contemporain"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=300&h=220&q=80" alt="Aménagement de jardin contemporain" loading="lazy"><span class="option-copy"><strong>Jardin contemporain</strong><span>Épuré, graphique et structuré</span></span></a>
             </div>
-            <p class="tool-menu-note">Privilégiez des outils solides, réparables et adaptés à la taille de votre jardin.</p>
+          </div>
+        </details>
+        <a href="#conseils">Nos conseils</a>
+        <details class="dropdown">
+          <summary>Matériel conseillé</summary>
+          <div class="garden-menu">
+            <p class="menu-heading">Les essentiels du jardinier</p>
+            <div class="garden-options">
+              <a class="garden-option" href="#materiel-taille"><span class="option-copy"><strong>Sécateur et cisaille</strong><span>Pour les rosiers, vivaces et petites tailles de haies.</span></span></a>
+              <a class="garden-option" href="#materiel-sol"><span class="option-copy"><strong>Fourche-bêche et transplantoir</strong><span>Pour ameublir la terre et planter sans abîmer les racines.</span></span></a>
+              <a class="garden-option" href="#materiel-entretien"><span class="option-copy"><strong>Râteau à feuilles et brouette</strong><span>Pour garder les allées nettes et transporter compost ou déchets verts.</span></span></a>
+              <a class="garden-option" href="#materiel-arrosage"><span class="option-copy"><strong>Arrosoir et tuyau</strong><span>Pour arroser en douceur massifs et jeunes plantations.</span></span></a>
+            </div>
           </div>
         </details>
         <a class="nav-cta" href="#inspiration">Trouver l’inspiration</a>
       </div>
     </nav>
   </header>
-
   <main>
     <section class="hero" id="accueil" aria-label="Jardin paysager à l’anglaise">
       <div class="hero-content">
@@ -143,37 +172,30 @@
       </div>
       <span class="hero-note">La beauté du naturel</span>
     </section>
-
     <section class="intro" id="esprit">
       <div class="section-inner">
-        <p class="eyebrow">L’esprit du jardin anglais</p>
-        <h2>Une nature libre,<br>pensée avec délicatesse.</h2>
-        <p class="intro-copy">Des allées qui invitent à la promenade, des massifs généreux et des floraisons qui se répondent au fil des saisons : le jardin à l’anglaise cultive l’harmonie sans jamais figer la nature.</p>
+        <p class="eyebrow">L’esprit du jardin</p>
+        <h2>Quel jardin vous ressemble&nbsp;?</h2>
+        <p class="intro-copy">Du charme foisonnant du jardin cottage à la sobriété d’un jardin contemporain, chaque ambiance raconte une manière différente de vivre dehors. Découvrez quelques inspirations et trouvez celle qui vous correspond.</p>
       </div>
     </section>
-
+    <section class="styles" aria-labelledby="styles-title">
+      <div class="styles-heading"><p class="eyebrow">Nos inspirations</p><h2 id="styles-title">Quatre esprits de jardin</h2></div>
+      <div class="style-grid">
+        <article class="style-card" id="jardin-cottage"><img src="https://images.unsplash.com/photo-1558980394-0c9d5a5a6f2e?auto=format&fit=crop&w=900&h=650&q=85" alt="Massif fleuri et généreux dans un jardin cottage" loading="lazy"><div class="style-copy"><p class="eyebrow">Romantique & généreux</p><h3>Le jardin cottage</h3><p>Rosiers, vivaces et allées sinueuses composent un décor chaleureux, foisonnant et plein de charme.</p></div></article>
+        <article class="style-card" id="jardin-naturel"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&h=650&q=85" alt="Jardin naturel à la lumière du matin" loading="lazy"><div class="style-copy"><p class="eyebrow">Libre & vivant</p><h3>Le jardin naturel</h3><p>Prairie fleurie, graminées et plantes locales laissent une belle place à la biodiversité.</p></div></article>
+        <article class="style-card" id="jardin-mediterraneen"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&h=650&q=85" alt="Plantes et feuillages d’inspiration méditerranéenne" loading="lazy"><div class="style-copy"><p class="eyebrow">Solaire & parfumé</p><h3>Le jardin méditerranéen</h3><p>Lavande, aromatiques et feuillages argentés créent une ambiance lumineuse qui demande peu d’eau.</p></div></article>
+        <article class="style-card" id="jardin-contemporain"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&h=650&q=85" alt="Espace extérieur moderne aux lignes épurées" loading="lazy"><div class="style-copy"><p class="eyebrow">Épuré & graphique</p><h3>Le jardin contemporain</h3><p>Lignes simples, matériaux naturels et végétation choisie donnent du caractère à l’espace.</p></div></article>
+      </div>
+    </section>
     <section class="features" id="conseils" aria-label="Nos conseils pour votre jardin">
       <div class="feature-grid">
-        <article class="feature" id="materiel-taille">
-          <p class="feature-number">01 — Composer</p>
-          <h3>Des massifs généreux</h3>
-          <p>Associez vivaces, graminées et arbustes pour créer des scènes fleuries riches en textures et en couleurs.</p>
-        </article>
-        <article class="feature" id="materiel-sol">
-          <p class="feature-number">02 — Cheminer</p>
-          <h3>Des allées qui serpentent</h3>
-          <p>Tracez des chemins souples qui dévoilent le jardin pas à pas et invitent à prendre le temps.</p>
-        </article>
-        <article class="feature" id="materiel-entretien">
-          <p class="feature-number">03 — Faire vivre</p>
-          <h3>Une beauté de saison</h3>
-          <p>Choisissez des plantes adaptées à votre climat pour accueillir la biodiversité et profiter du jardin toute l’année.</p>
-        </article>
+        <article class="feature" id="materiel-taille"><p class="feature-number">01 — Composer</p><h3>Des massifs généreux</h3><p>Associez vivaces, graminées et arbustes pour créer des scènes fleuries riches en textures et en couleurs.</p></article>
+        <article class="feature" id="materiel-sol"><p class="feature-number">02 — Cheminer</p><h3>Des allées qui serpentent</h3><p>Tracez des chemins souples qui dévoilent le jardin pas à pas et invitent à prendre le temps.</p></article>
+        <article class="feature" id="materiel-entretien"><p class="feature-number">03 — Faire vivre</p><h3>Une beauté de saison</h3><p>Choisissez des plantes adaptées à votre climat pour accueillir la biodiversité et profiter du jardin toute l’année.</p></article>
       </div>
       <span id="materiel-arrosage"></span>
-      <span id="materiel-securite"></span>
     </section>
-
     <section class="closing" id="inspiration">
       <p class="eyebrow" style="justify-content:center">À cultiver chez vous</p>
       <h2>Votre prochain jardin commence ici.</h2>
@@ -181,7 +203,19 @@
       <a class="button" href="conseils.html">Parcourir les conseils <span aria-hidden="true">→</span></a>
     </section>
   </main>
-
   <footer>© 2026 Paysage de Loire · Conseils et inspirations pour des espaces paysagers vivants</footer>
+  <script>
+    // Fermer les menus après un choix, ou lorsqu’on clique ailleurs / appuie sur Échap.
+    const menus = [...document.querySelectorAll('.dropdown')];
+    menus.forEach((menu) => menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) menu.open = false;
+    }));
+    document.addEventListener('click', (event) => {
+      menus.forEach((menu) => { if (!menu.contains(event.target)) menu.open = false; });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') menus.forEach((menu) => { menu.open = false; });
+    });
+  </script>
 </body>
 </html>
