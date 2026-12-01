@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --forest:#263b2b; --moss:#738264; --cream:#f7f5ef; --ink:#263229; --muted:#6b756b; --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif; }
+    :root { color-scheme:light; --forest:#263b2b; --moss:#738264; --cream:#f7f5ef; --ink:#263229; --muted:#6b756b; --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; background:var(--cream); color:var(--ink); font-family:var(--sans); }
@@ -34,7 +34,7 @@
     .garden-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
     .garden-option { overflow:hidden; display:grid; grid-template-columns:102px 1fr; min-height:86px; border:1px solid #e8e5db; border-radius:3px; background:white; transition:transform .2s,box-shadow .2s; }
     .garden-option:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgb(38 59 43 / 12%); }
-    .garden-option img { width:102px; height:100%; min-height:86px; object-fit:cover; }
+    .garden-option img { width:102px; height:100%; min-height:86px; object-fit:cover; background:#e8e5db; }
     .option-copy { align-self:center; padding:10px 12px; }
     .option-copy strong { display:block; margin-bottom:4px; font-family:var(--serif); font-size:15px; font-weight:600; }
     .option-copy span { display:block; color:var(--muted); font-size:10px; line-height:1.5; }
@@ -60,7 +60,7 @@
     .styles-heading .eyebrow::before { background:var(--moss); }
     .style-grid { width:min(1180px,100%); margin:auto; display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
     .style-card { overflow:hidden; display:grid; grid-template-columns:minmax(180px,.85fr) 1fr; min-height:235px; background:white; border:1px solid #e8e5db; }
-    .style-card img { width:100%; height:100%; min-height:235px; object-fit:cover; }
+    .style-card img { width:100%; height:100%; min-height:235px; object-fit:cover; background:#e8e5db; }
     .style-copy { align-self:center; padding:24px; }
     .style-copy .eyebrow { margin-bottom:12px; color:var(--moss); font-size:9px; }
     .style-copy .eyebrow::before { width:22px; background:var(--moss); }
@@ -82,55 +82,36 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav" aria-label="Navigation principale">
-      <a class="brand" href="#accueil"><span class="brand-mark">❧</span><span>Paysage de Loire</span></a>
-      <div class="nav-links">
-        <details class="dropdown">
-          <summary>L’esprit du jardin</summary>
-          <div class="garden-menu">
-            <p class="menu-heading">Choisissez votre ambiance</p>
-            <div class="garden-options">
-              <a class="garden-option" href="#jardin-cottage"><img src="https://www.rhs.org.uk/gardens/wisley/garden-highlights/the-cottage-garden/_jcr_content/root/maincolumnwithtitle/topimage.coreimg.jpeg/1667461013445/cottage-garden-summer-2022.jpg" alt="Jardin cottage anglais fleuri aux bordures généreuses"><span class="option-copy"><strong>Jardin cottage</strong><span>Romantique, fleuri et foisonnant</span></span></a>
-              <a class="garden-option" href="#jardin-naturel"><img src="https://www.promessedefleurs.com/conseil/wp-content/uploads/2019/01/prairie-fleurie-jardin-1024x683.jpg" alt="Prairie fleurie aménagée dans un jardin"><span class="option-copy"><strong>Jardin naturel</strong><span>Sauvage, vivant et accueillant</span></span></a>
-              <a class="garden-option" href="#jardin-mediterraneen"><img src="https://st.hzcdn.com/simgs/pictures/landscapes/seneca-residence-verdance-landscape-architecture-img~c431c4850a3e39b5_14-7168-1-7556f51.jpg" alt="Jardin méditerranéen extérieur avec lavande et pierres"><span class="option-copy"><strong>Jardin méditerranéen</strong><span>Parfumé, lumineux et économe en eau</span></span></a>
-              <a class="garden-option" href="#jardin-contemporain"><img src="https://st.hzcdn.com/simgs/9b91bde902cf30e7_8-0250/home-design.jpg" alt="Terrasse contemporaine dans un jardin aménagé"><span class="option-copy"><strong>Jardin contemporain</strong><span>Épuré, graphique et structuré</span></span></a>
-            </div>
-          </div>
-        </details>
-        <a href="#conseils">Nos conseils</a>
-        <details class="dropdown">
-          <summary>Matériel conseillé</summary>
-          <div class="garden-menu">
-            <p class="menu-heading">Les essentiels du jardinier</p>
-            <div class="garden-options">
-              <a class="garden-option" href="#materiel-taille"><span class="option-copy"><strong>Sécateur et cisaille</strong><span>Pour les rosiers, vivaces et petites tailles de haies.</span></span></a>
-              <a class="garden-option" href="#materiel-sol"><span class="option-copy"><strong>Fourche-bêche et transplantoir</strong><span>Pour ameublir la terre et planter sans abîmer les racines.</span></span></a>
-              <a class="garden-option" href="#materiel-entretien"><span class="option-copy"><strong>Râteau et brouette</strong><span>Pour garder les allées nettes et transporter les déchets verts.</span></span></a>
-              <a class="garden-option" href="#materiel-arrosage"><span class="option-copy"><strong>Arrosoir et tuyau</strong><span>Pour arroser massifs et jeunes plantations.</span></span></a>
-            </div>
-          </div>
-        </details>
-        <a class="nav-cta" href="#inspiration">Trouver l’inspiration</a>
-      </div>
-    </nav>
-  </header>
+  <header class="topbar"><nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#accueil"><span class="brand-mark" aria-hidden="true">❧</span><span>Paysage de Loire</span></a>
+    <div class="nav-links">
+      <details class="dropdown"><summary>L’esprit du jardin</summary><div class="garden-menu"><p class="menu-heading">Choisissez votre ambiance</p><div class="garden-options">
+        <a class="garden-option" href="#jardin-cottage"><img src="https://hips.hearstapps.com/hmg-prod/images/cottage-garden-ideas-gettyimages-485575871.jpg?resize=900:*" alt="Jardin cottage anglais avec massifs fleuris"><span class="option-copy"><strong>Jardin cottage</strong><span>Romantique, fleuri et foisonnant</span></span></a>
+        <a class="garden-option" href="#jardin-naturel"><img src="https://www.promessedefleurs.com/conseil/wp-content/uploads/2019/01/prairie-fleurie-jardin-1024x683.jpg" alt="Prairie fleurie aménagée dans un jardin"><span class="option-copy"><strong>Jardin naturel</strong><span>Sauvage, vivant et accueillant</span></span></a>
+        <a class="garden-option" href="#jardin-mediterraneen"><img src="https://st.hzcdn.com/simgs/pictures/landscapes/seneca-residence-verdance-landscape-architecture-img~c431c4850a3e39b5_14-7168-1-7556f51.jpg" alt="Jardin méditerranéen extérieur avec lavande et chemin de pierre"><span class="option-copy"><strong>Jardin méditerranéen</strong><span>Lavande, pierre et plantes adaptées à la sécheresse</span></span></a>
+        <a class="garden-option" href="#jardin-contemporain"><img src="https://st.hzcdn.com/simgs/9b91bde902cf30e7_8-0250/home-design.jpg" alt="Jardin extérieur contemporain avec terrasse et plantations"><span class="option-copy"><strong>Jardin contemporain</strong><span>Terrasse, lignes nettes et plantations structurées</span></span></a>
+      </div></div></details>
+      <a href="#conseils">Nos conseils</a>
+      <details class="dropdown"><summary>Matériel conseillé</summary><div class="garden-menu"><p class="menu-heading">Les essentiels du jardinier</p><div class="garden-options">
+        <a class="garden-option" href="#materiel-taille"><span class="option-copy"><strong>Sécateur et cisaille</strong><span>Pour les rosiers, vivaces et petites tailles de haies.</span></span></a>
+        <a class="garden-option" href="#materiel-sol"><span class="option-copy"><strong>Fourche-bêche et transplantoir</strong><span>Pour ameublir la terre et planter sans abîmer les racines.</span></span></a>
+        <a class="garden-option" href="#materiel-entretien"><span class="option-copy"><strong>Râteau et brouette</strong><span>Pour garder les allées nettes et transporter les déchets verts.</span></span></a>
+        <a class="garden-option" href="#materiel-arrosage"><span class="option-copy"><strong>Arrosoir et tuyau</strong><span>Pour arroser massifs et jeunes plantations.</span></span></a>
+      </div></div></details>
+      <a class="nav-cta" href="#inspiration">Trouver l’inspiration</a>
+    </div>
+  </nav></header>
   <main>
-    <section class="hero" id="accueil">
-      <div class="hero-content"><p class="eyebrow">L’art de vivre au jardin</p><h1>Un jardin libre,<br><em>vivant et poétique.</em></h1><p class="hero-copy">Laissez la nature composer son tableau. Conseils et inspirations pour imaginer un jardin foisonnant, élégant et profondément vivant.</p><a class="button" href="#esprit">Découvrir cet art de vivre <span>→</span></a></div>
-    </section>
+    <section class="hero" id="accueil"><div class="hero-content"><p class="eyebrow">L’art de vivre au jardin</p><h1>Un jardin libre,<br><em>vivant et poétique.</em></h1><p class="hero-copy">Laissez la nature composer son tableau. Conseils et inspirations pour imaginer un jardin foisonnant, élégant et profondément vivant.</p><a class="button" href="#esprit">Découvrir cet art de vivre <span aria-hidden="true">→</span></a></div></section>
     <section class="intro" id="esprit"><div class="section-inner"><p class="eyebrow">L’esprit du jardin</p><h2>Quel jardin vous ressemble&nbsp;?</h2><p class="intro-copy">Du charme foisonnant du jardin cottage à la sobriété d’un jardin contemporain, chaque ambiance raconte une manière différente de vivre dehors. Découvrez quelques inspirations et trouvez celle qui vous correspond.</p></div></section>
-    <section class="styles" aria-labelledby="styles-title">
-      <div class="styles-heading"><p class="eyebrow">Nos inspirations</p><h2 id="styles-title">Quatre esprits de jardin</h2></div>
-      <div class="style-grid">
-        <article class="style-card" id="jardin-cottage"><img src="https://www.rhs.org.uk/gardens/wisley/garden-highlights/the-cottage-garden/_jcr_content/root/maincolumnwithtitle/topimage.coreimg.jpeg/1667461013445/cottage-garden-summer-2022.jpg" alt="Jardin cottage anglais fleuri au Royal Horticultural Society"><div class="style-copy"><p class="eyebrow">Romantique & généreux</p><h3>Le jardin cottage</h3><p>Rosiers, vivaces et allées sinueuses composent un décor chaleureux, foisonnant et plein de charme.</p></div></article>
-        <article class="style-card" id="jardin-naturel"><img src="https://www.promessedefleurs.com/conseil/wp-content/uploads/2019/01/prairie-fleurie-jardin-1024x683.jpg" alt="Prairie fleurie aménagée avec des graminées"><div class="style-copy"><p class="eyebrow">Libre & vivant</p><h3>Le jardin naturel</h3><p>Prairie fleurie, graminées et plantes locales laissent une belle place à la biodiversité.</p></div></article>
-        <article class="style-card" id="jardin-mediterraneen"><img src="https://st.hzcdn.com/simgs/pictures/landscapes/seneca-residence-verdance-landscape-architecture-img~c431c4850a3e39b5_14-7168-1-7556f51.jpg" alt="Jardin méditerranéen extérieur avec lavande et pierre"><div class="style-copy"><p class="eyebrow">Solaire & parfumé</p><h3>Le jardin méditerranéen</h3><p>Lavande, aromatiques et feuillages adaptés au climat créent une ambiance lumineuse.</p></div></article>
-        <article class="style-card" id="jardin-contemporain"><img src="https://st.hzcdn.com/simgs/9b91bde902cf30e7_8-0250/home-design.jpg" alt="Terrasse contemporaine aménagée en jardin"><div class="style-copy"><p class="eyebrow">Épuré & graphique</p><h3>Le jardin contemporain</h3><p>Lignes simples, matériaux naturels et végétation choisie donnent du caractère à l’espace.</p></div></article>
-      </div>
-    </section>
+    <section class="styles" aria-labelledby="styles-title"><div class="styles-heading"><p class="eyebrow">Nos inspirations</p><h2 id="styles-title">Quatre esprits de jardin</h2></div><div class="style-grid">
+      <article class="style-card" id="jardin-cottage"><img src="https://hips.hearstapps.com/hmg-prod/images/cottage-garden-ideas-gettyimages-485575871.jpg?resize=1200:*" alt="Jardin cottage anglais avec massifs de fleurs et rosiers"><div class="style-copy"><p class="eyebrow">Romantique & généreux</p><h3>Le jardin cottage</h3><p>Rosiers, vivaces et allées sinueuses composent un décor chaleureux, foisonnant et plein de charme.</p></div></article>
+      <article class="style-card" id="jardin-naturel"><img src="https://www.promessedefleurs.com/conseil/wp-content/uploads/2019/01/prairie-fleurie-jardin-1024x683.jpg" alt="Prairie fleurie aménagée dans un jardin"><div class="style-copy"><p class="eyebrow">Libre & vivant</p><h3>Le jardin naturel</h3><p>Prairie fleurie, graminées et plantes locales laissent une belle place à la biodiversité.</p></div></article>
+      <article class="style-card" id="jardin-mediterraneen"><img src="https://st.hzcdn.com/simgs/pictures/landscapes/seneca-residence-verdance-landscape-architecture-img~c431c4850a3e39b5_14-7168-1-7556f51.jpg" alt="Jardin méditerranéen extérieur avec lavande, pierre et végétation résistante à la sécheresse"><div class="style-copy"><p class="eyebrow">Solaire & parfumé</p><h3>Le jardin méditerranéen</h3><p>Lavande, aromatiques et plantations résistantes à la sécheresse composent un jardin lumineux et minéral.</p></div></article>
+      <article class="style-card" id="jardin-contemporain"><img src="https://st.hzcdn.com/simgs/9b91bde902cf30e7_8-0250/home-design.jpg" alt="Aménagement extérieur contemporain avec terrasse et jardin"><div class="style-copy"><p class="eyebrow">Épuré & graphique</p><h3>Le jardin contemporain</h3><p>Une terrasse, des lignes sobres et des plantations structurées donnent du caractère à l’espace.</p></div></article>
+    </div></section>
     <section class="features" id="conseils"><div class="feature-grid"><article class="feature" id="materiel-taille"><p class="feature-number">01 — Composer</p><h3>Des massifs généreux</h3><p>Associez vivaces, graminées et arbustes pour créer des scènes fleuries riches en textures et en couleurs.</p></article><article class="feature" id="materiel-sol"><p class="feature-number">02 — Cheminer</p><h3>Des allées qui serpentent</h3><p>Tracez des chemins souples qui dévoilent le jardin pas à pas et invitent à prendre le temps.</p></article><article class="feature" id="materiel-entretien"><p class="feature-number">03 — Faire vivre</p><h3>Une beauté de saison</h3><p>Choisissez des plantes adaptées à votre climat pour accueillir la biodiversité toute l’année.</p></article></div></section>
-    <section class="closing" id="inspiration"><p class="eyebrow" style="justify-content:center">À cultiver chez vous</p><h2>Votre prochain jardin commence ici.</h2><p>Explorez nos idées et faites grandir un paysage qui vous ressemble.</p><a class="button" href="conseils.html">Parcourir les conseils <span>→</span></a></section>
+    <section class="closing" id="inspiration"><p class="eyebrow" style="justify-content:center">À cultiver chez vous</p><h2>Votre prochain jardin commence ici.</h2><p>Explorez nos idées et faites grandir un paysage qui vous ressemble.</p><a class="button" href="conseils.html">Parcourir les conseils <span aria-hidden="true">→</span></a></section>
   </main>
   <footer>© 2026 Paysage de Loire · Conseils et inspirations pour des espaces paysagers vivants</footer>
   <script>
